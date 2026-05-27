@@ -3,500 +3,411 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Baudhāyana's Construction — Ganita Prakash Grade 8</title>
+<title>Right Triangle Explorer — Ch. 9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f5f4f0;--surface:#ffffff;--surface2:#f0ede8;--border:#d8d4cc;
-  --text:#1a1814;--text2:#5a5650;--text3:#9a958e;
-  --accent:#c0392b;--blue:#2c7be5;--green:#1a7a4a;
-  --font:'DM Sans',-apple-system,sans-serif;--mono:'DM Mono',ui-monospace,monospace;
+  --bg:#f4f2ec;--paper:#fff;--sand:#e8e4db;--ink:#1a1714;--rule:#ccc8be;
+  --blue:#1650a8;--blue-lt:#deeafa;--blue-bg:#eef3fc;
+  --green:#1a6e42;--green-lt:#d5eed9;--green-bg:#eaf5ec;
+  --red:#b83020;--red-lt:#f5d0cb;--red-bg:#fdf0ee;
+  --gold:#b87010;
+  --display:'Archivo Black',Impact,sans-serif;
+  --mono:'DM Mono',monospace;--body:'DM Sans',sans-serif;
 }
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5}
-.page{max-width:820px;margin:0 auto;padding:32px 24px}
-.lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
-.title{font-size:22px;font-weight:700;margin-bottom:6px}
-.subtitle{font-size:14px;color:var(--text2);margin-bottom:24px;max-width:560px;line-height:1.55}
-.card{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}
+html{background:var(--bg)}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:100vh;
+  -webkit-font-smoothing:antialiased;padding:0}
 
-/* Sliders */
-.ab-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
-.ab-card{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px}
-.ab-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
-.ab-val{font-family:var(--mono);font-size:24px;font-weight:700;margin-bottom:7px}
-input[type=range]{width:100%;height:6px;cursor:pointer;border-radius:3px}
+/* HERO */
+.hero{padding:20px 28px 16px;border-bottom:2.5px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.hero-tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink);opacity:.4;margin-bottom:5px}
+.hero-title{font-family:var(--display);font-size:clamp(24px,6vw,52px);line-height:.92;color:var(--ink)}
+.hero-sub{font-size:14px;color:var(--ink);opacity:.55;max-width:340px;line-height:1.55;align-self:flex-end}
 
-/* Step nav */
-.step-nav{display:flex;gap:8px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
-.btn{padding:9px 20px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text);background:var(--surface);cursor:pointer;font-family:var(--font);transition:all .12s}
-.btn:hover:not(:disabled){border-color:var(--text)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.primary:hover:not(:disabled){background:#1a5cb0}
-.step-dots{display:flex;gap:5px;align-items:center}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .2s}
-.dot.active{background:var(--blue);width:22px;border-radius:4px}
-.dot.done{background:#9ab8e0}
+/* MODE TABS */
+.mode-bar{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:2px solid var(--ink)}
+.mode-btn{padding:11px 0;border:none;background:transparent;
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink);opacity:.35;cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;text-align:center;line-height:1.3}
+.mode-btn.active{opacity:1;border-bottom-color:var(--ink)}
 
-/* Step description banner */
-.step-banner{border-radius:10px;padding:14px 18px;margin-bottom:22px;font-size:14px;line-height:1.6;border:1.5px solid}
-.step-banner.s1{background:#f0f5ff;border-color:#c0d4f8;color:#1a3a6b}
-.step-banner.s2{background:#f0faf5;border-color:#b0e8cc;color:#1a4a2a}
-.step-banner.s3{background:#fff8f0;border-color:#f0d8b0;color:#5a3400}
-.step-banner.s4{background:#fdf0ff;border-color:#d8b0f0;color:#3a1a5a}
-.step-banner.s5{background:#f0fff5;border-color:#a0e8c0;color:#0a3a1a}
-.step-banner .step-num{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
-.step-banner strong{font-weight:700}
+/* INPUTS STRIP */
+.inputs-strip{padding:18px 28px;background:var(--paper);border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:500px){.inputs-strip{grid-template-columns:1fr;gap:8px}}
+.inp-block{display:flex;flex-direction:column;gap:5px}
+.inp-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase}
+.inp-lbl.blue{color:var(--blue)}
+.inp-lbl.green{color:var(--green)}
+.inp-lbl.red{color:var(--red)}
+.inp-num{font-family:var(--display);font-size:clamp(28px,5vw,44px);line-height:1;
+  padding:8px 12px;border:2px solid var(--rule);background:var(--bg);
+  color:var(--ink);outline:none;width:100%;text-align:center;
+  -moz-appearance:textfield;transition:border .15s}
+.inp-num:focus{border-color:var(--ink)}
+.inp-num::-webkit-inner-spin-button,.inp-num::-webkit-outer-spin-button{-webkit-appearance:none}
+.inp-num[readonly]{background:var(--sand);color:var(--ink);opacity:.7;cursor:default;border-style:dashed}
+.inp-num.computed{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.inp-sub{font-family:var(--mono);font-size:10px;color:var(--ink);opacity:.4;
+  text-align:center;text-transform:uppercase;letter-spacing:.06em}
 
-/* Canvas */
-canvas#cvs{display:block;width:100%;border-radius:10px;border:1.5px solid var(--border);background:#fafaf8}
+/* CANVAS SECTION */
+.canvas-section{padding:0;background:var(--sand);border-bottom:1px solid var(--rule)}
+canvas{display:block;width:100%}
 
-/* Area summary */
-.area-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.area-item{border-radius:10px;padding:13px 14px;text-align:center;border:1.5px solid transparent;transition:all .3s}
-.area-item.visible{border-color:currentColor}
-.area-item.a-item{background:rgba(44,95,158,.08);color:#2c5f9e}
-.area-item.b-item{background:rgba(192,57,43,.08);color:#c0392b}
-.area-item.c-item{background:rgba(26,122,74,.1);color:#1a7a4a}
-.area-item .ai-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin-bottom:3px}
-.area-item .ai-val{font-family:var(--mono);font-size:24px;font-weight:700}
-.area-item .ai-eq{font-family:var(--mono);font-size:11px;opacity:.65;margin-top:2px}
-.plus-sign{display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:var(--text3);grid-column:auto}
+/* EQUATION BAND */
+.eq-band{padding:16px 28px;background:var(--ink);
+  font-family:var(--display);font-size:clamp(18px,4vw,32px);
+  letter-spacing:.04em;color:var(--bg);text-align:center;
+  border-bottom:1px solid var(--rule)}
+.eq-band .eq-a{color:#7aa8e8}
+.eq-band .eq-b{color:#6ec891}
+.eq-band .eq-c{color:#e87a6a}
+.eq-band .eq-op{color:rgba(255,255,255,.4);margin:0 8px}
+
+/* WORKING */
+.working-section{padding:18px 28px;border-bottom:1px solid var(--rule)}
+.wk-head{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink);opacity:.4;margin-bottom:10px}
+.wk-steps{display:flex;flex-direction:column;gap:4px}
+.wk-line{font-family:var(--mono);font-size:13px;color:var(--ink);line-height:1.6}
+.wk-line.result{font-family:var(--display);font-size:20px;color:var(--ink)}
+.wk-line .hl-blue{color:var(--blue);font-weight:600}
+.wk-line .hl-green{color:var(--green);font-weight:600}
+.wk-line .hl-red{color:var(--red);font-weight:600}
+
+/* TRIPLE BAND */
+.triple-band{padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.triple-badge{font-family:var(--display);font-size:20px;letter-spacing:.04em;
+  padding:8px 16px;border:2.5px solid currentColor;white-space:nowrap}
+.triple-badge.yes{color:var(--green)}
+.triple-badge.no{color:var(--rule)}
+.triple-badge.almost{color:var(--gold)}
+.triple-detail{font-family:var(--mono);font-size:12px;line-height:1.65;color:var(--ink);opacity:.6}
+
+/* KNOWN TRIPLES STRIP */
+.triples-strip{padding:14px 28px;border-top:1px solid var(--rule);background:var(--paper);
+  display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ts-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink);opacity:.4;margin-right:4px}
+.ts-btn{padding:5px 12px;border:1.5px solid var(--rule);background:transparent;
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink);opacity:.6;
+  cursor:pointer;transition:all .12s}
+.ts-btn:hover{border-color:var(--ink);opacity:1}
+.ts-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink);opacity:1}
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="lbl">Chapter 2 · The Baudhāyana-Pythagoras Theorem</div>
-  <div class="title">Baudhāyana's Construction</div>
-  <div class="subtitle">How do you make one square whose area equals the <em>sum</em> of two different squares? Baudhāyana solved this around 800 BCE. Step through his construction.</div>
 
-  <div class="card">
-    <!-- A and B sliders -->
-    <div class="ab-row">
-      <div class="ab-card">
-        <div class="ab-label" style="color:#2c5f9e">a — smaller square</div>
-        <div class="ab-val" style="color:#2c5f9e" id="aVal">3</div>
-        <input type="range" id="aSlider" min="1" max="6" step="0.5" value="3" style="accent-color:#2c5f9e">
-      </div>
-      <div class="ab-card">
-        <div class="ab-label" style="color:#c0392b">b — larger square</div>
-        <div class="ab-val" style="color:#c0392b" id="bVal">4</div>
-        <input type="range" id="bSlider" min="1.5" max="9" step="0.5" value="4" style="accent-color:#c0392b">
-      </div>
-    </div>
+<div class="hero">
+  <div>
+    <div class="hero-tag">Ch. 9 · Baudhāyana–Pythagoras Theorem</div>
+    <div class="hero-title">Right Triangle<br>Explorer</div>
+  </div>
+  <div class="hero-sub">Enter any two sides. The squares on every side are drawn to scale — their areas are the proof.</div>
+</div>
 
-    <!-- Step navigation -->
-    <div class="step-nav">
-      <button class="btn" id="btnPrev" disabled>Previous</button>
-      <div class="step-dots" id="stepDots"></div>
-      <button class="btn primary" id="btnNext">Next step</button>
-      <button class="btn" id="btnReset" style="margin-left:4px">Reset</button>
-    </div>
+<div class="mode-bar">
+  <button class="mode-btn active" data-m="0">Find c<br>(hypotenuse)</button>
+  <button class="mode-btn" data-m="1">Find b<br>(given a, c)</button>
+  <button class="mode-btn" data-m="2">Find a<br>(given b, c)</button>
+</div>
 
-    <!-- Step description -->
-    <div class="step-banner" id="stepBanner">
-      <div class="step-num" id="stepNum"></div>
-      <div id="stepText"></div>
-    </div>
-
-    <!-- Canvas -->
-    <canvas id="cvs" height="380"></canvas>
-
-    <!-- Area summary -->
-    <div class="area-summary" id="areaSummary">
-      <div class="area-item a-item" id="aiA" style="opacity:.3">
-        <div class="ai-label">a² (blue)</div>
-        <div class="ai-val" id="aiAval">—</div>
-        <div class="ai-eq" id="aiAeq"></div>
-      </div>
-      <div class="area-item b-item" id="aiB" style="opacity:.3">
-        <div class="ai-label">b² (red)</div>
-        <div class="ai-val" id="aiBval">—</div>
-        <div class="ai-eq" id="aiBq"></div>
-      </div>
-      <div class="area-item c-item" id="aiC" style="opacity:.3">
-        <div class="ai-label">c² = a²+b²</div>
-        <div class="ai-val" id="aiCval">—</div>
-        <div class="ai-eq" id="aiCeq"></div>
-      </div>
-    </div>
+<div class="inputs-strip">
+  <div class="inp-block">
+    <div class="inp-lbl blue">Side a</div>
+    <input class="inp-num" type="number" id="inp-a" value="3" min="0.1" step="0.5">
+    <div class="inp-sub">shorter leg</div>
+  </div>
+  <div class="inp-block">
+    <div class="inp-lbl green">Side b</div>
+    <input class="inp-num" type="number" id="inp-b" value="4" min="0.1" step="0.5">
+    <div class="inp-sub">shorter leg</div>
+  </div>
+  <div class="inp-block">
+    <div class="inp-lbl red">Hypotenuse c</div>
+    <input class="inp-num computed" type="number" id="inp-c" placeholder="—" readonly>
+    <div class="inp-sub">longest side</div>
   </div>
 </div>
 
+<div class="canvas-section">
+  <canvas id="cvs"></canvas>
+</div>
+
+<div class="eq-band" id="eq-band"></div>
+
+<div class="working-section">
+  <div class="wk-head">Step-by-step working</div>
+  <div class="wk-steps" id="working"></div>
+</div>
+
+<div class="triple-band" id="triple-band"></div>
+
+<div class="triples-strip">
+  <span class="ts-label">Known triples</span>
+  <button class="ts-btn active" data-a="3" data-b="4" data-c="5">3, 4, 5</button>
+  <button class="ts-btn" data-a="5" data-b="12" data-c="13">5, 12, 13</button>
+  <button class="ts-btn" data-a="8" data-b="15" data-c="17">8, 15, 17</button>
+  <button class="ts-btn" data-a="7" data-b="24" data-c="25">7, 24, 25</button>
+  <button class="ts-btn" data-a="6" data-b="8" data-c="10">6, 8, 10</button>
+  <button class="ts-btn" data-a="9" data-b="12" data-c="15">9, 12, 15</button>
+  <button class="ts-btn" data-a="5" data-b="7" data-c="">5, 7, ?</button>
+</div>
+
 <script>
-let step = 1;
-const MAX = 5;
-let a = 3, b = 4;
+let mode=0;
+const BLUE='#1650a8',GREEN='#1a6e42',RED='#b83020';
+const BLUE_LT='rgba(22,80,168,.16)',GREEN_LT='rgba(26,110,66,.16)',RED_LT='rgba(184,48,32,.16)';
 
-// ── Step metadata ──────────────────────────────────────────────────────────
-const STEPS = [
-  { cls:'s1', num:'Step 1 of 5', text:'<strong>Two separate squares.</strong> We have a blue square of side <em>a</em> and a red square of side <em>b</em>. Goal: make <em>one</em> square whose area = a² + b².' },
-  { cls:'s2', num:'Step 2 of 5', text:'<strong>Place them side by side and mark a rectangle.</strong> Inside the red square, mark off a strip of width <em>a</em>. This rectangle has sides <em>a</em> and <em>b</em>.' },
-  { cls:'s3', num:'Step 3 of 5', text:'<strong>Draw the diagonal of that rectangle.</strong> The diagonal has length <em>c = √(a²+b²)</em>. This is Baudhāyana\'s key: <em>c</em> will be the side of the combined square.' },
-  { cls:'s4', num:'Step 4 of 5', text:'<strong>Arrange four identical right triangles.</strong> Each triangle has legs <em>a</em> and <em>b</em>, and hypotenuse <em>c</em>. Placed around a central square they form a larger square of side <em>c</em>.' },
-  { cls:'s5', num:'Step 5 of 5', text:'<strong>The combined square!</strong> Its area is c² = a² + b². The blue and red areas add up exactly. This works for <em>any</em> two squares — this is the Baudhāyana-Pythagoras theorem.' },
-];
+function getVals(){
+  return {
+    a:parseFloat(document.getElementById('inp-a').value)||0,
+    b:parseFloat(document.getElementById('inp-b').value)||0,
+    c:parseFloat(document.getElementById('inp-c').value)||0
+  };
+}
 
-// ── Render dots ────────────────────────────────────────────────────────────
-function renderDots() {
-  const cont = document.getElementById('stepDots');
-  cont.innerHTML = '';
-  for (let i = 1; i <= MAX; i++) {
-    const d = document.createElement('div');
-    d.className = 'dot' + (i === step ? ' active' : i < step ? ' done' : '');
-    cont.appendChild(d);
+function fmt(n){
+  if(!n||isNaN(n)) return '—';
+  return n===Math.round(n)?n.toString():(Math.round(n*1000)/1000).toString();
+}
+
+function compute(){
+  let {a,b,c}=getVals();
+  const cEl=document.getElementById('inp-c');
+  const bEl=document.getElementById('inp-b');
+  const aEl=document.getElementById('inp-a');
+
+  if(mode===0&&a>0&&b>0){
+    c=Math.sqrt(a*a+b*b);
+    cEl.value=parseFloat(c.toFixed(4));
+  } else if(mode===1&&a>0&&c>a){
+    b=Math.sqrt(c*c-a*a);
+    bEl.value=parseFloat(b.toFixed(4));
+  } else if(mode===2&&b>0&&c>b){
+    a=Math.sqrt(c*c-b*b);
+    aEl.value=parseFloat(a.toFixed(4));
   }
+
+  const v=getVals();
+  if(mode===0) v.c=c;
+  if(mode===1) v.b=b;
+  if(mode===2) v.a=a;
+
+  drawAll(v.a,v.b,v.c);
+  updateEq(v.a,v.b,v.c);
+  updateWorking(v.a,v.b,v.c);
+  updateTriple(v.a,v.b,v.c);
 }
 
-// ── Update banner ──────────────────────────────────────────────────────────
-function updateBanner() {
-  const s = STEPS[step - 1];
-  const banner = document.getElementById('stepBanner');
-  banner.className = 'step-banner ' + s.cls;
-  document.getElementById('stepNum').textContent = s.num;
-  document.getElementById('stepText').innerHTML = s.text.replace(/a²/g, `a² = ${fmt(a*a)}`).replace(/b²/g, `b² = ${fmt(b*b)}`).replace(/a\+b²/g, `a²+b²`);
-  // Fix after replacements mess up c formula
-  document.getElementById('stepText').innerHTML = STEPS[step-1].text;
+function drawAll(a,b,c){
+  const cvs=document.getElementById('cvs');
+  const PR=Math.min(window.devicePixelRatio||1,2);
+  const W=cvs.parentElement.clientWidth;
+
+  // Height: enough for triangle + squares on all sides
+  // The diagram needs room for: square on b (left), triangle (centre), square on a (below), hyp square (top-right)
+  // Rough height: b + c is the tallest span
+  const H=Math.round(Math.min(W*0.65,480));
+  cvs.width=W*PR; cvs.height=H*PR;
+  cvs.style.width=W+'px'; cvs.style.height=H+'px';
+  const ctx=cvs.getContext('2d');
+  ctx.scale(PR,PR);
+  ctx.fillStyle='#e8e4db'; ctx.fillRect(0,0,W,H);
+
+  if(!a||!b||!c||isNaN(c)||c<=0) return;
+
+  // Scale: we need to fit b-square (width b) to left, a-square (height a) below,
+  // hyp square on hypotenuse. Total bounding box roughly (b+c) wide, (b+c) tall.
+  const PAD=32;
+  const scale=Math.min(
+    (W-PAD*2)/(b+c+4),
+    (H-PAD*2)/(b+c+4)
+  );
+
+  const sa=a*scale, sb=b*scale, sc=c*scale;
+
+  // Right angle at O. Triangle: O bottom-left, A bottom-right (side a), B top-left (side b)
+  // Place O so b-square fits to the left and a-square fits below
+  const ox=PAD+sb+8, oy=H-PAD-sa-8;
+  const O={x:ox,y:oy};
+  const A={x:ox+sa,y:oy};    // right along x
+  const Bv={x:ox,y:oy-sb};   // up along y
+
+  // ── Square on a (blue) — below OA ──
+  const aP=[O,A,{x:A.x,y:A.y+sa},{x:O.x,y:O.y+sa}];
+  fillPoly(ctx,aP,BLUE_LT,BLUE,2);
+  // Area label inside
+  labelSquare(ctx,(ox+ox+sa)/2,oy+sa/2,`a² = ${fmt(a*a)}`,BLUE,scale*a*0.22);
+
+  // ── Square on b (green) — left of OB ──
+  const bP=[O,Bv,{x:Bv.x-sb,y:Bv.y},{x:O.x-sb,y:O.y}];
+  fillPoly(ctx,bP,GREEN_LT,GREEN,2);
+  labelSquare(ctx,ox-sb/2,oy-sb/2,`b² = ${fmt(b*b)}`,GREEN,scale*b*0.18);
+
+  // ── Square on hypotenuse (red) — on the outer side of AB ──
+  const dx=Bv.x-A.x, dy=Bv.y-A.y;
+  // Perpendicular pointing outward (away from O): rotate dx,dy by -90°
+  const px2=dy, py2=-dx;  // outward normal (to the right of A→B)
+  const C2={x:A.x+px2,y:A.y+py2};
+  const D2={x:Bv.x+px2,y:Bv.y+py2};
+  const cP=[A,Bv,D2,C2];
+  fillPoly(ctx,cP,RED_LT,RED,2);
+  const cmx=(A.x+Bv.x+C2.x+D2.x)/4, cmy=(A.y+Bv.y+C2.y+D2.y)/4;
+  labelSquare(ctx,cmx,cmy,`c² = ${fmt(c*c)}`,RED,scale*c*0.14);
+
+  // ── Triangle fill ──
+  fillPoly(ctx,[O,A,Bv],'rgba(255,255,255,.55)','#1a1714',2.5);
+
+  // Right angle mark at O
+  const rm=Math.min(14,sa*0.18,sb*0.18);
+  ctx.beginPath();ctx.strokeStyle='#1a1714';ctx.lineWidth=1.5;
+  ctx.moveTo(ox+rm,oy);ctx.lineTo(ox+rm,oy-rm);ctx.lineTo(ox,oy-rm);ctx.stroke();
+
+  // ── Side dimension labels ──
+  ctx.font=`600 ${clamp(11,15,scale*a*0.18)}px DM Mono`;
+  ctx.textAlign='center';ctx.fillStyle=BLUE;
+  ctx.fillText(`a = ${fmt(a)}`,ox+sa/2,oy+16);
+
+  ctx.font=`600 ${clamp(11,15,scale*b*0.18)}px DM Mono`;
+  ctx.save();ctx.translate(ox-16,oy-sb/2);ctx.rotate(-Math.PI/2);
+  ctx.fillStyle=GREEN;ctx.fillText(`b = ${fmt(b)}`,0,0);ctx.restore();
+
+  // c label along hypotenuse midpoint, offset outward
+  const hm={x:(A.x+Bv.x)/2,y:(A.y+Bv.y)/2};
+  const perpLen=Math.hypot(px2,py2);
+  const outOff=18;
+  ctx.font=`600 ${clamp(11,15,scale*c*0.12)}px DM Mono`;
+  ctx.fillStyle=RED;ctx.textAlign='center';
+  ctx.fillText(`c = ${fmt(c)}`,hm.x+px2/perpLen*outOff,hm.y+py2/perpLen*outOff);
 }
 
-// ── Area summary ───────────────────────────────────────────────────────────
-function updateSummary() {
-  const c = Math.sqrt(a*a + b*b);
-  document.getElementById('aiAval').textContent = fmt(a*a);
-  document.getElementById('aiAeq').textContent = `${a}² = ${fmt(a*a)}`;
-  document.getElementById('aiBval').textContent = fmt(b*b);
-  document.getElementById('aiBq').textContent = `${b}² = ${fmt(b*b)}`;
-  document.getElementById('aiCval').textContent = fmt(c*c);
-  document.getElementById('aiCeq').textContent = `${fmt(a*a)} + ${fmt(b*b)} = ${fmt(c*c)}`;
-
-  document.getElementById('aiA').style.opacity = step >= 1 ? '1' : '0.3';
-  document.getElementById('aiB').style.opacity = step >= 1 ? '1' : '0.3';
-  document.getElementById('aiC').style.opacity = step >= 4 ? '1' : '0.3';
-}
-
-// ── Drawing ────────────────────────────────────────────────────────────────
-function resize() {
-  const PR = window.devicePixelRatio || 1;
-  const W = Math.min(document.querySelector('.card').clientWidth - 48, 760);
-  cvs.width = W * PR; cvs.height = 380 * PR;
-  cvs.style.width = W + 'px'; cvs.style.height = '380px';
-  ctx.scale(PR, PR);
-  draw();
-}
-
-const cvs = document.getElementById('cvs');
-const ctx = cvs.getContext('2d');
-function W() { return cvs.width / (window.devicePixelRatio || 1); }
-function H() { return cvs.height / (window.devicePixelRatio || 1); }
-
-function fmt(n) { return n === Math.round(n) ? n.toString() : (Math.round(n * 100) / 100).toString(); }
-
-function draw() {
-  const w = W(), h = H();
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#fafaf8'; ctx.fillRect(0, 0, w, h);
-
-  const c = Math.sqrt(a * a + b * b);
-
-  // Unified scale: all scenes should fit within the canvas
-  // We'll always show the "two squares" zone on the left, and the result zone on the right
-  const PAD = 28;
-
-  if (step <= 3) {
-    drawSteps1to3(w, h, PAD, c);
-  } else {
-    drawSteps4to5(w, h, PAD, c);
-  }
-}
-
-function drawSteps1to3(w, h, PAD, c) {
-  // Layout: two squares side by side, centred vertically
-  // Scale so that b fits in about 55% of height
-  const scale = Math.min((h - PAD * 2) / b * 0.78, (w - PAD * 2) / (a + b + b * 0.4));
-  const sa = a * scale, sb = b * scale;
-
-  // Centre the two squares vertically in the canvas, aligned at bottom
-  const baseY = h / 2 + sb * 0.5;
-  const leftX = PAD + (step === 1 ? (w - PAD * 2 - sa - sb) / 2 : 0); // centre in step 1
-  const squareAx = leftX;
-  const squareBx = leftX + sa + (step === 1 ? sb * 0.35 : 16); // gap
-
-  // In step 1 show them separated; in steps 2-3 show them adjacent
-  const sepGap = step === 1 ? Math.min(sb * 0.3, 40) : 14;
-  const ax = w / 2 - sa - sb / 2 - sepGap / 2;
-  const bx = w / 2 - sb / 2 + sa / 2 + sepGap / 2 - sa;
-
-  const sqAx = ax;
-  const sqBx = ax + sa + sepGap;
-  const topY = baseY - sb;  // top of larger square
-  const botY = baseY;
-
-  // ── Square A (blue) ───────────────────────────────────────────────────
-  const aTop = botY - sa;
-  ctx.fillStyle = 'rgba(44,95,158,.18)';
-  ctx.fillRect(sqAx, aTop, sa, sa);
-  ctx.strokeStyle = '#2c5f9e'; ctx.lineWidth = 2.5;
-  ctx.strokeRect(sqAx, aTop, sa, sa);
-
-  // Side label a
-  ctx.fillStyle = '#2c5f9e';
-  ctx.font = `bold ${clamp(13, 18, sa * 0.18)}px DM Mono, monospace`;
-  ctx.textAlign = 'center';
-  ctx.fillText('a = ' + a, sqAx + sa / 2, aTop - 10);
-  ctx.font = `bold ${clamp(11, 16, sa * 0.15)}px DM Mono`;
-  ctx.fillText('a²', sqAx + sa / 2, (aTop + botY) / 2 + 6);
-
-  // ── Square B (red) ────────────────────────────────────────────────────
-  ctx.fillStyle = 'rgba(192,57,43,.13)';
-  ctx.fillRect(sqBx, topY, sb, sb);
-  ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 2.5;
-  ctx.strokeRect(sqBx, topY, sb, sb);
-
-  ctx.fillStyle = '#c0392b';
-  ctx.font = `bold ${clamp(13, 18, sb * 0.14)}px DM Mono, monospace`;
-  ctx.textAlign = 'center';
-  ctx.fillText('b = ' + b, sqBx + sb / 2, topY - 10);
-  ctx.font = `bold ${clamp(11, 16, sb * 0.12)}px DM Mono`;
-  ctx.fillText('b²', sqBx + sb / 2, (topY + botY) / 2 + 5);
-
-  if (step < 2) return;
-
-  // ── Step 2: Rectangle of width a inside square B ──────────────────────
-  // Shade the a×b rectangle on the LEFT side of square B
-  ctx.fillStyle = 'rgba(44,95,158,.18)';
-  ctx.fillRect(sqBx, topY, sa, sb);
-  ctx.strokeStyle = '#2c5f9e'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
-  // Right edge of rectangle (vertical dashed line)
-  ctx.beginPath(); ctx.moveTo(sqBx + sa, topY); ctx.lineTo(sqBx + sa, botY); ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Dimension labels beneath
-  ctx.fillStyle = '#2c5f9e';
-  ctx.font = `bold ${clamp(10, 13, sa * 0.2)}px DM Mono`;
-  ctx.textAlign = 'center';
-  ctx.fillText('a', sqBx + sa / 2, botY + 18);
-
-  ctx.fillStyle = '#c0392b';
-  ctx.fillText('b−a', sqBx + sa + (sb - sa) / 2, botY + 18);
-
-  // Brace / arrow under each portion
-  drawBrace(ctx, sqBx, botY + 8, sqBx + sa, '#2c5f9e');
-  drawBrace(ctx, sqBx + sa, botY + 8, sqBx + sb, '#c0392b');
-
-  if (step < 3) return;
-
-  // ── Step 3: Diagonal of rectangle (a × b) ─────────────────────────────
-  // Diagonal from bottom-left to top-right of the rectangle
-  ctx.strokeStyle = '#1a7a4a'; ctx.lineWidth = 3;
+function fillPoly(ctx,pts,fill,stroke,lw){
   ctx.beginPath();
-  ctx.moveTo(sqBx, botY);        // bottom-left of rectangle
-  ctx.lineTo(sqBx + sa, topY);   // top-right of rectangle
-  ctx.stroke();
-
-  // Label the diagonal
-  const dmx = sqBx + sa / 2, dmy = (topY + botY) / 2;
-  ctx.save();
-  const ang = Math.atan2(topY - botY, sa);
-  ctx.translate(dmx, dmy);
-  ctx.rotate(ang);
-  ctx.fillStyle = '#1a7a4a';
-  ctx.font = `bold ${clamp(11, 14, sb * 0.11)}px DM Mono`;
-  ctx.textAlign = 'center';
-  ctx.fillText(`c = ${fmt(c)}`, 0, -8);
-  ctx.restore();
-
-  // Right angle marks at both ends of diagonal
-  drawRightAngle(ctx, sqBx, botY, sqBx + sa, botY, sqBx, topY, '#1a7a4a', 10);
-}
-
-function drawSteps4to5(w, h, PAD, c) {
-  const scale = Math.min((h - PAD * 2) / (c * 1.05), (w * 0.85) / (c + 20));
-  const sc = c * scale;
-  const sa = a * scale, sb = b * scale;
-
-  // Place the tilted square centred in the canvas
-  const cx = w / 2, cy = h / 2;
-  const half = sc / Math.sqrt(2); // half-diagonal = sc * sin(45°) ... wait
-  // The tilted square has side c (actual length). Its diagonal = c√2.
-  // Bounding box half-width = c/√2 * ... let's compute vertices directly
-  // Place vertices at top/right/bottom/left of a diamond shape
-  const hd = sc / 2 * Math.SQRT2; // half-diagonal of the square with side sc ... 
-  // Actually for a square with side c, if tilted 45°, the vertex distance from centre = c/√2
-  const vdist = sc / Math.SQRT2;
-  const pts = [
-    { x: cx, y: cy - vdist },      // top
-    { x: cx + vdist, y: cy },      // right
-    { x: cx, y: cy + vdist },      // bottom
-    { x: cx - vdist, y: cy },      // left
-  ];
-
-  // The four right triangles filling the tilted square
-  // Each triangle has vertices at two adjacent outer pts and the centre
-  const triColors = [
-    'rgba(44,95,158,.3)',
-    'rgba(192,57,43,.25)',
-    'rgba(44,95,158,.3)',
-    'rgba(192,57,43,.25)',
-  ];
-
-  if (step >= 4) {
-    pts.forEach((p, i) => {
-      const next = pts[(i + 1) % 4];
-      ctx.beginPath();
-      ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.lineTo(next.x, next.y);
-      ctx.closePath();
-      ctx.fillStyle = triColors[i]; ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
-    });
-  }
-
-  // Outer square outline
-  ctx.beginPath();
-  pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+  pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
   ctx.closePath();
-  ctx.strokeStyle = '#1a7a4a'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle=fill;ctx.fill();
+  ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();
+}
 
-  // Side label c on one edge
-  const emx = (pts[0].x + pts[1].x) / 2, emy = (pts[0].y + pts[1].y) / 2;
-  ctx.fillStyle = '#1a7a4a';
-  ctx.font = `bold ${clamp(12, 16, sc * 0.1)}px DM Mono`;
-  ctx.textAlign = 'center';
-  ctx.fillText(`c = ${fmt(c)}`, emx + 22, emy - 8);
+function labelSquare(ctx,cx,cy,text,color,size){
+  const fs=clamp(10,20,size);
+  ctx.font=`bold ${fs}px Archivo Black,DM Mono,monospace`;
+  ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(text,cx,cy);
+  ctx.textBaseline='alphabetic';
+}
 
-  // Right angle marks at each corner
-  pts.forEach(p => {
-    drawCornerSquare(ctx, p.x, p.y, vdist * 0.12, '#1a7a4a');
+function clamp(lo,hi,v){return Math.max(lo,Math.min(hi,v));}
+
+function updateEq(a,b,c){
+  const el=document.getElementById('eq-band');
+  if(!a||!b||!c||isNaN(c)){el.textContent='a² + b² = c²';return;}
+  el.innerHTML=`<span class="eq-a">${fmt(a*a)}</span><span class="eq-op">+</span><span class="eq-b">${fmt(b*b)}</span><span class="eq-op">=</span><span class="eq-c">${fmt(c*c)}</span>`;
+}
+
+function updateWorking(a,b,c){
+  const el=document.getElementById('working');
+  if(!a||!b||!c||isNaN(c)){el.innerHTML='<div class="wk-line">Enter two sides above.</div>';return;}
+  let html='';
+  if(mode===0){
+    html=`<div class="wk-line">a² + b² = c²</div>
+      <div class="wk-line"><span class="hl-blue">${fmt(a)}</span>² + <span class="hl-green">${fmt(b)}</span>² = c²</div>
+      <div class="wk-line"><span class="hl-blue">${fmt(a*a)}</span> + <span class="hl-green">${fmt(b*b)}</span> = c²</div>
+      <div class="wk-line">c² = ${fmt(a*a+b*b)}</div>
+      <div class="wk-line result">c = √${fmt(a*a+b*b)} = <span class="hl-red">${fmt(c)}</span></div>`;
+  } else if(mode===1){
+    html=`<div class="wk-line">a² + b² = c²  →  b² = c² − a²</div>
+      <div class="wk-line">b² = <span class="hl-red">${fmt(c)}</span>² − <span class="hl-blue">${fmt(a)}</span>² = ${fmt(c*c)} − ${fmt(a*a)}</div>
+      <div class="wk-line">b² = ${fmt(c*c-a*a)}</div>
+      <div class="wk-line result">b = √${fmt(c*c-a*a)} = <span class="hl-green">${fmt(b)}</span></div>`;
+  } else {
+    html=`<div class="wk-line">a² + b² = c²  →  a² = c² − b²</div>
+      <div class="wk-line">a² = <span class="hl-red">${fmt(c)}</span>² − <span class="hl-green">${fmt(b)}</span>² = ${fmt(c*c)} − ${fmt(b*b)}</div>
+      <div class="wk-line">a² = ${fmt(c*c-b*b)}</div>
+      <div class="wk-line result">a = √${fmt(c*c-b*b)} = <span class="hl-blue">${fmt(a)}</span></div>`;
+  }
+  el.innerHTML=html;
+}
+
+function gcd(a,b){return b===0?a:gcd(b,a%b);}
+
+function updateTriple(a,b,c){
+  const el=document.getElementById('triple-band');
+  if(!a||!b||!c||isNaN(c)){el.innerHTML='';return;}
+  const ai=Math.round(a),bi=Math.round(b),ci=Math.round(c);
+  const isInt=Math.abs(a-ai)<0.002&&Math.abs(b-bi)<0.002&&Math.abs(c-ci)<0.002;
+  if(isInt&&ai*ai+bi*bi===ci*ci){
+    const g=gcd(gcd(ai,bi),ci);
+    const prim=g===1;
+    el.innerHTML=`<div class="triple-badge yes">✓ Pythagorean triple</div>
+      <div class="triple-detail">(${ai}, ${bi}, ${ci}) — all integers, a²+b²=c². ${prim?'This is a <strong>primitive</strong> triple — the three numbers share no common factor.':`Divide by ${g} → primitive triple (${ai/g}, ${bi/g}, ${ci/g}).`}</div>`;
+  } else if(isInt){
+    el.innerHTML=`<div class="triple-badge no">Not a triple</div>
+      <div class="triple-detail">(${ai}, ${bi}, ${ci}) — all integers, but ${ai}²+${bi}² = ${ai*ai+bi*bi}, not ${ci*ci}.</div>`;
+  } else {
+    el.innerHTML=`<div class="triple-badge almost" style="color:var(--rule)">Not a triple</div>
+      <div class="triple-detail">Sides are not all whole numbers. Pythagorean triples require all three sides to be integers.</div>`;
+  }
+
+  // Highlight matching known triple button
+  document.querySelectorAll('.ts-btn').forEach(btn=>{
+    const ta=+btn.dataset.a,tb=+btn.dataset.b,tc=+btn.dataset.c||0;
+    const match=(Math.abs(a-ta)<0.01&&Math.abs(b-tb)<0.01)||(Math.abs(a-tb)<0.01&&Math.abs(b-ta)<0.01);
+    btn.classList.toggle('active',match);
   });
-
-  // Triangle leg labels (a and b on one triangle's legs)
-  // Triangle: cx,cy → pts[0] → pts[1] → cx,cy
-  // Legs: cx,cy to pts[0] (length = vdist = c/√2 ... hmm that's not a or b)
-  // Actually the legs of each right triangle are NOT a and b in this arrangement
-  // They ARE a and b: the inner square has diagonal = (b-a)*√2... no.
-  // Let me use correct geometry: the 4-triangle arrangement from the textbook
-  // has inner (b-a)×(b-a) square in centre, and 4 right triangles with legs a, b
-  // Let's draw that correctly:
-  
-  if (step >= 4) {
-    // The correct Baudhāyana arrangement:
-    // Outer square side c. Inner small square side (b-a).
-    // 4 right triangles each with legs a and b.
-    // Let's redo with correct geometry.
-    // Place outer square axis-aligned for clarity in step 4 (not tilted)
-    // Actually let's keep it tilted but correctly annotated
-    ctx.fillStyle = 'rgba(255,255,255,.7)';
-    ctx.font = `bold ${clamp(12, 15, vdist * 0.2)}px DM Mono`;
-    // Label legs: each triangle has one leg going from corner to midpoint of adjacent edge
-    // For the top triangle (pts[3], pts[0], centre): 
-    // This is actually a and b but depends on orientation
-    // Simplify: just label one triangle
-    const tri = [cx, cy, pts[0].x, pts[0].y, pts[1].x, pts[1].y];
-    const lm1 = { x: (cx + pts[0].x) / 2, y: (cy + pts[0].y) / 2 };
-    const lm2 = { x: (cx + pts[1].x) / 2, y: (cy + pts[1].y) / 2 };
-    ctx.fillStyle = '#2c5f9e';
-    ctx.textAlign = 'center';
-    ctx.fillText(fmt(a), lm1.x - 14, lm1.y + 4);
-    ctx.fillStyle = '#c0392b';
-    ctx.fillText(fmt(b), lm2.x + 16, lm2.y + 4);
-  }
-
-  if (step >= 5) {
-    // Centre area label
-    ctx.fillStyle = '#1a7a4a';
-    ctx.font = `bold ${clamp(12, 17, vdist * 0.22)}px DM Mono`;
-    ctx.textAlign = 'center';
-    ctx.fillText(`c² = a² + b²`, cx, cy - 6);
-    ctx.fillText(`${fmt(a*a)} + ${fmt(b*b)} = ${fmt(c*c)}`, cx, cy + 14);
-  }
-
-  // Show small versions of original squares at bottom corners for reference
-  const smallScale = Math.min(scale * 0.45, 25);
-  const saS = a * smallScale, sbS = b * smallScale;
-  const refY = h - PAD - Math.max(saS, sbS);
-
-  // Blue reference square
-  ctx.fillStyle = 'rgba(44,95,158,.25)';
-  ctx.fillRect(PAD, refY, saS, saS);
-  ctx.strokeStyle = '#2c5f9e'; ctx.lineWidth = 1.5;
-  ctx.strokeRect(PAD, refY, saS, saS);
-  ctx.fillStyle = '#2c5f9e'; ctx.font = `bold 11px DM Mono`;
-  ctx.textAlign = 'center';
-  ctx.fillText(`a=${a}`, PAD + saS/2, refY + saS + 13);
-
-  // Red reference square
-  ctx.fillStyle = 'rgba(192,57,43,.2)';
-  ctx.fillRect(w - PAD - sbS, refY, sbS, sbS);
-  ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 1.5;
-  ctx.strokeRect(w - PAD - sbS, refY, sbS, sbS);
-  ctx.fillStyle = '#c0392b'; ctx.font = `bold 11px DM Mono`;
-  ctx.textAlign = 'center';
-  ctx.fillText(`b=${b}`, w - PAD - sbS/2, refY + sbS + 13);
-
-  // Plus sign between them
-  ctx.fillStyle = '#9a958e'; ctx.font = `bold 18px DM Sans`;
-  ctx.textAlign = 'center';
-  ctx.fillText('+', w/2, refY + Math.max(saS, sbS)/2 + 6);
-  ctx.fillText('=', w/2, h - PAD/2 - 2);
 }
 
-function drawBrace(ctx, x1, y, x2, color) {
-  ctx.strokeStyle = color; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
-}
+// Mode switch
+document.querySelectorAll('.mode-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    mode=+btn.dataset.m;
+    document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
 
-function drawRightAngle(ctx, ox, oy, ax, ay, bx, by, color, size) {
-  // draw a right angle mark at the origin corner (ox,oy), with arms toward (ax,ay) and (bx,by)
-  const da = { x: (ax-ox)/Math.hypot(ax-ox,ay-oy)*size, y: (ay-oy)/Math.hypot(ax-ox,ay-oy)*size };
-  const db = { x: (bx-ox)/Math.hypot(bx-ox,by-oy)*size, y: (by-oy)/Math.hypot(bx-ox,by-oy)*size };
-  ctx.strokeStyle = color; ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(ox + da.x, oy + da.y);
-  ctx.lineTo(ox + da.x + db.x, oy + da.y + db.y);
-  ctx.lineTo(ox + db.x, oy + db.y);
-  ctx.stroke();
-}
+    const aEl=document.getElementById('inp-a');
+    const bEl=document.getElementById('inp-b');
+    const cEl=document.getElementById('inp-c');
 
-function drawCornerSquare(ctx, x, y, size, color) {
-  // Small square at corner (diamond orientation)
-  ctx.strokeStyle = color; ctx.lineWidth = 1;
-  ctx.strokeRect(x - size/2, y - size/2, size, size);
-}
+    // Reset readOnly and computed styling
+    [aEl,bEl,cEl].forEach(el=>{el.readOnly=false;el.classList.remove('computed');});
 
-function clamp(lo, hi, v) { return Math.max(lo, Math.min(hi, v)); }
+    if(mode===0){cEl.readOnly=true;cEl.classList.add('computed');aEl.value=3;bEl.value=4;cEl.value='';}
+    else if(mode===1){bEl.readOnly=true;bEl.classList.add('computed');aEl.value=8;bEl.value='';cEl.value=17;}
+    else{aEl.readOnly=true;aEl.classList.add('computed');aEl.value='';bEl.value=12;cEl.value=13;}
+    compute();
+  });
+});
 
-// ── Render all ──────────────────────────────────────────────────────────────
-function renderAll() {
-  document.getElementById('aVal').textContent = a;
-  document.getElementById('bVal').textContent = b;
-  updateBanner();
-  updateSummary();
-  renderDots();
-  document.getElementById('btnPrev').disabled = step <= 1;
-  document.getElementById('btnNext').disabled = step >= MAX;
-  document.getElementById('btnNext').textContent = step >= MAX ? 'Done' : 'Next step';
-  draw();
-}
+// Known triples
+document.querySelectorAll('.ts-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const a=+btn.dataset.a,b=+btn.dataset.b;
+    document.getElementById('inp-a').value=a;
+    document.getElementById('inp-b').value=b;
+    if(mode!==0){
+      document.querySelectorAll('.mode-btn')[0].click();
+      setTimeout(()=>{
+        document.getElementById('inp-a').value=a;
+        document.getElementById('inp-b').value=b;
+        compute();
+      },10);
+    } else compute();
+  });
+});
 
-// ── Controls ────────────────────────────────────────────────────────────────
-document.getElementById('btnNext').onclick = () => { if (step < MAX) { step++; renderAll(); } };
-document.getElementById('btnPrev').onclick = () => { if (step > 1) { step--; renderAll(); } };
-document.getElementById('btnReset').onclick = () => { step = 1; renderAll(); };
-
-document.getElementById('aSlider').oninput = e => {
-  a = parseFloat(e.target.value);
-  if (a >= b) { b = Math.min(9, a + 0.5); document.getElementById('bSlider').value = b; }
-  renderAll();
-};
-document.getElementById('bSlider').oninput = e => {
-  b = parseFloat(e.target.value);
-  if (b <= a) { a = Math.max(0.5, b - 0.5); document.getElementById('aSlider').value = a; }
-  renderAll();
-};
-
-window.addEventListener('resize', resize);
-resize();
+['inp-a','inp-b','inp-c'].forEach(id=>document.getElementById(id).addEventListener('input',compute));
+window.addEventListener('resize',compute);
+compute();
 </script>
 </body>
 </html>
